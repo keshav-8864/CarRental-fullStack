@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
 import { assets, menuLinks } from '../assets/assets'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+
 import { useAppContext } from '../context/AppContext'
 import { toast } from 'react-hot-toast'
 import { motion } from 'motion/react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 
 const Navbar = () => {
   const { setShowLogin, user, logout, isOwner, axios, setIsOwner } =
@@ -35,7 +36,12 @@ const Navbar = () => {
       }`}
     >
       <Link to='/'>
-        <motion.img whileHover={{scale:1.05}} src={assets.logo} alt='logo' className='h-8' />
+        <motion.img
+          whileHover={{ scale: 1.05 }}
+          src={assets.logo}
+          alt='logo'
+          className='h-8'
+        />
       </Link>
       <div
         className={`max-sm:fixed max-sm:h-screen max-sm:w-full max-sm:top-16
@@ -45,10 +51,27 @@ const Navbar = () => {
           location.pathname === '/' ? 'bg-light' : 'bg-white'
         } ${open ? 'max-sm:translate-x-0' : 'max-sm:translate-x-full'}`}
       >
-        {menuLinks.map((link, index) => (
+        {/* {menuLinks.map((link, index) => (
           <Link key={index} to={link.path}>
             {link.name}
           </Link>
+        ))} */}
+        
+
+        {menuLinks.map((link, index) => (
+          <NavLink
+            key={index}
+            to={link.path}
+            className={({ isActive }) =>
+              `transition-all duration-200 pb-1 ${
+                isActive
+                  ? 'text-primary border-b-2 border-primary font-semibold'
+                  : 'text-gray-600 hover:text-primary'
+              }`
+            }
+          >
+            {link.name}
+          </NavLink>
         ))}
 
         <div className='hidden lg:flex items-center text-sm gap-2 border border-borderColor px-3 rounded-full max-w-56'>
